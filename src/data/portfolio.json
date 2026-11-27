@@ -1,7 +1,7 @@
 {
   "_comment": "Edit this file directly on GitHub to update your CV information on the website.",
   "meta": {
-    "githubRepoUrl": "https://github.com/samiulmandal/portfolio",
+    "githubRepoUrl": "https://github.com/samiulalimmandal/Homepage_Samiul",
     "editFilePath": "src/data/portfolio.json",
     "resumePdfUrl": "./assets/aistudio/Samiul_CV_3eb8fce0.pdf",
     "resumeDownloadFilename": "Samiul_CV_3eb8fce0.pdf",
@@ -15,7 +15,7 @@
     "address": "Golapbag, Bardhaman - 713104, West Bengal, India",
     "phone": "(+91) 7047271389",
     "email": "samiulmandal2580@gmail.com",
-    "linkedinUrl": "https://www.linkedin.com/in/",
+    "linkedinUrl": "https://www.linkedin.com/in/samiul-alim-mandal-8b6586348/",
     "about": "I am currently pursuing an M.Sc. in Geospatial Science at the Department of Geospatial Science, The University of Burdwan. Previously, I completed my B.Sc. (Honours) in Geography under the University of Kalyani. I have presented my research through two poster presentations at GSTEO 2026 and NGRSM 2026. My current research focuses on Landslide Susceptibility Mapping and Flood Susceptibility Mapping, with a keen interest in geospatial technologies, remote sensing, and natural hazard assessment."
   },
   "experience": [
