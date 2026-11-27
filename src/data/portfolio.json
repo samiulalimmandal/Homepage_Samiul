@@ -1,0 +1,70 @@
+{
+  "_comment": "Edit this file directly on GitHub to update your CV information on the website.",
+  "meta": {
+    "githubRepoUrl": "https://github.com/samiulmandal/portfolio",
+    "editFilePath": "src/data/portfolio.json",
+    "resumePdfUrl": "/assets/aistudio/Samiul_CV_3eb8fce0.pdf",
+    "resumeDownloadFilename": "Samiul_Alim_Mandal_CV.pdf",
+    "highlightedAuthor": "Mandal, S.A."
+  },
+  "profile": {
+    "name": "Samiul Alim Mandal",
+    "photoUrl": "/assets/profile.jpg",
+    "role": "M.Sc. Geospatial Science Student (3rd Semester)",
+    "institution": "The University of Burdwan",
+    "address": "Golapbag, Bardhaman - 713104, West Bengal, India",
+    "phone": "(+91) 7047271389",
+    "email": "samiulmandal2580@gmail.com",
+    "linkedinUrl": "https://www.linkedin.com/in/",
+    "about": "I am currently pursuing an M.Sc. in Geospatial Science at the Department of Geospatial Science, The University of Burdwan. Previously, I completed my B.Sc. (Honours) in Geography under the University of Kalyani. I have presented my research through two poster presentations at GSTEO 2026 and NGRSM 2026. My current research focuses on Landslide Susceptibility Mapping and Flood Susceptibility Mapping, with a keen interest in geospatial technologies, remote sensing, and natural hazard assessment."
+  },
+  "experience": [
+    {
+      "organization": "Indian Institute of Technology Roorkee (IIT Roorkee)",
+      "duration": "3 months",
+      "position": "Postgraduate Student (Student's Assistantship)",
+      "project": "Geological and Seismotectonic Studies within a 300 km Radius of the Devgarh Site, Sindhudurg District, Maharashtra",
+      "sponsor": "NTPC Limited.",
+      "pi": "Dr. Sandeep Bhatt"
+    }
+  ],
+  "publications": [
+    {
+      "number": "1",
+      "citation": "Mandal, S.A., Sengupta, A., Nath, S. K. and Bhatt, S.: Machine Learning-Based Assessment of Landslide Hazard and Risk in Uttarakhand, 10th National Geo-Research Scholars Meet (NGRSM) 2026 organized by Wadia Institute of Himalayan Geology, Dehradun, India, 25-26 Nov. 2026, NGRSM-ABS-36, pp. 312."
+    },
+    {
+      "number": "2",
+      "citation": "Mandal, S.A., Sengupta, A. and Bhatt, S.: Assessment of Flood Hazard Zones Using GIS in the Transboundary Jalpaiguri-Cooch Behar Region, West Bengal, India, 3rd International Conference on Geospatial Science and Technology for Earth Observation (GSTEO 2026) organized by Adamas University, Barasat, India, 12-14 Nov. 2026, GSTEOHW002, pp. 129."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Master of Science (Pursuing)",
+      "subject": "Geospatial Science",
+      "institution": "The University of Burdwan, Purba Bardhaman, West Bengal, India"
+    },
+    {
+      "degree": "Bachelors of Science (2022-2025)",
+      "subject": "Geography",
+      "institution": "Dr. Br. Ambedkar College, Betai, Nadia, West Bengal, India"
+    },
+    {
+      "degree": "Higher Secondary (2022)",
+      "board": "West Bengal Council of Higher Secondary Education, West Bengal, India",
+      "institution": "Thanarpara H.M. High Madrasah, Thanarpara, Nadia, West Bengal, India"
+    },
+    {
+      "degree": "Secondary (2020)",
+      "board": "West Bengal Board of Secondary Education, West Bengal, India",
+      "institution": "Narayanpur High School, Narayanpur, Nadia, West Bengal, India"
+    }
+  ],
+  "softwareSkills": [
+    "ArcGIS Desktop/Pro",
+    "QGIS",
+    "ENVI",
+    "SNAP",
+    "MS OFFICE (Word, Power Point, Excel)"
+  ]
+}
