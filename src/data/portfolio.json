@@ -3,8 +3,8 @@
   "meta": {
     "githubRepoUrl": "https://github.com/samiulalimmandal/Homepage_Samiul",
     "editFilePath": "src/data/portfolio.json",
-    "resumePdfUrl": "./assets/aistudio/Samiul_CV_3eb8fce0.pdf",
-    "resumeDownloadFilename": "Samiul_CV_3eb8fce0.pdf",
+    "resumePdfUrl": "./assets/aistudio/Samiul_Resume.pdf",
+    "resumeDownloadFilename": "Samiul_Resume.pdf",
     "highlightedAuthor": "Mandal, S.A."
   },
   "profile": {
