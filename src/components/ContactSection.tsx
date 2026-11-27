@@ -38,7 +38,21 @@ export function ContactSection() {
         body: JSON.stringify(form),
       });
 
-      const data = await response.json().catch(() => ({}));
+      const contentType = response.headers.get('content-type') || '';
+      const data = contentType.includes('application/json')
+        ? await response.json().catch(() => ({}))
+        : {};
+
+      if (response.status === 404 || response.status === 405 || !contentType.includes('application/json')) {
+        const mailtoSubject = encodeURIComponent(form.subject || 'Portfolio Inquiry');
+        const mailtoBody = encodeURIComponent(
+          `Name: ${form.name}\nEmail: ${form.email}${form.organization ? `\nOrganization: ${form.organization}` : ''}\n\n${form.message}`
+        );
+        window.location.href = `mailto:${portfolioData.profile.email}?subject=${mailtoSubject}&body=${mailtoBody}`;
+        setStatus('success');
+        setFeedback(`Opened your email client to send your message to ${portfolioData.profile.email}.`);
+        return;
+      }
 
       if (!response.ok || !data.ok) {
         setStatus('error');

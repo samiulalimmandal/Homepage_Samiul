@@ -3,13 +3,13 @@
   "meta": {
     "githubRepoUrl": "https://github.com/samiulmandal/portfolio",
     "editFilePath": "src/data/portfolio.json",
-    "resumePdfUrl": "/assets/aistudio/Samiul_CV_3eb8fce0.pdf",
+    "resumePdfUrl": "./assets/aistudio/Samiul_CV_3eb8fce0.pdf",
     "resumeDownloadFilename": "Samiul_Alim_Mandal_CV.pdf",
     "highlightedAuthor": "Mandal, S.A."
   },
   "profile": {
     "name": "Samiul Alim Mandal",
-    "photoUrl": "/assets/profile.jpg",
+    "photoUrl": "./assets/profile.jpg",
     "role": "M.Sc. Geospatial Science Student (3rd Semester)",
     "institution": "The University of Burdwan",
     "address": "Golapbag, Bardhaman - 713104, West Bengal, India",

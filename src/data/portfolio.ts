@@ -50,4 +50,23 @@ export interface PortfolioData {
   softwareSkills: string[];
 }
 
-export const portfolioData: PortfolioData = portfolioRaw as PortfolioData;
+function resolveAssetPath(path: string): string {
+  if (path.startsWith('/') && !path.startsWith('//')) {
+    return `.${path}`;
+  }
+  return path;
+}
+
+const raw = portfolioRaw as PortfolioData;
+
+export const portfolioData: PortfolioData = {
+  ...raw,
+  meta: {
+    ...raw.meta,
+    resumePdfUrl: resolveAssetPath(raw.meta.resumePdfUrl),
+  },
+  profile: {
+    ...raw.profile,
+    photoUrl: resolveAssetPath(raw.profile.photoUrl),
+  },
+};
