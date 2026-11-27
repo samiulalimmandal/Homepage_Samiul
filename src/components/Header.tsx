@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Download, Menu, Moon, Sun, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
 
 interface HeaderProps {
@@ -51,15 +51,6 @@ export function Header({ isDark, onToggleTheme }: HeaderProps) {
             {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
 
-          <a
-            href={portfolioData.meta.resumePdfUrl}
-            download={portfolioData.meta.resumeDownloadFilename}
-            className="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium rounded-lg bg-teal-700 hover:bg-teal-800 dark:bg-teal-500 dark:hover:bg-teal-400 text-white dark:text-slate-950 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
-          >
-            <Download className="w-4 h-4" aria-hidden="true" />
-            <span>Download CV</span>
-          </a>
-
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -85,15 +76,6 @@ export function Header({ isDark, onToggleTheme }: HeaderProps) {
                 {item.label}
               </a>
             ))}
-            <a
-              href={portfolioData.meta.resumePdfUrl}
-              download={portfolioData.meta.resumeDownloadFilename}
-              onClick={() => setMobileMenuOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium rounded-lg bg-teal-700 dark:bg-teal-500 text-white dark:text-slate-950"
-            >
-              <Download className="w-4 h-4" aria-hidden="true" />
-              <span>Download CV (PDF)</span>
-            </a>
           </nav>
         </div>
       )}

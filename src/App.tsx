@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Download, Eye, Github, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowUpRight, Download, Github, Mail, MapPin, Phone } from 'lucide-react';
 import { portfolioData } from './data/portfolio';
 import { Header } from './components/Header';
-import { ResumeModal } from './components/ResumeModal';
 import { ContactSection } from './components/ContactSection';
 
 export default function App() {
@@ -13,7 +12,6 @@ export default function App() {
     return false;
   });
 
-  const [resumeModalOpen, setResumeModalOpen] = useState<boolean>(false);
   const [photoError, setPhotoError] = useState<boolean>(false);
 
   useEffect(() => {
@@ -109,15 +107,6 @@ export default function App() {
                     <Download className="w-4 h-4" aria-hidden="true" />
                     <span>Download CV (PDF)</span>
                   </a>
-
-                  <button
-                    type="button"
-                    onClick={() => setResumeModalOpen(true)}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#111827] text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
-                  >
-                    <Eye className="w-4 h-4" aria-hidden="true" />
-                    <span>Preview CV</span>
-                  </button>
 
                   <a
                     href="#contact"
@@ -327,14 +316,6 @@ export default function App() {
 
           <div className="flex flex-wrap items-center gap-4">
             <a
-              href={portfolioData.meta.resumePdfUrl}
-              download={portfolioData.meta.resumeDownloadFilename}
-              className="inline-flex items-center gap-1.5 hover:text-teal-700 dark:hover:text-teal-300 transition-colors"
-            >
-              <Download className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Download CV</span>
-            </a>
-            <a
               href={githubEditUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -346,8 +327,6 @@ export default function App() {
           </div>
         </div>
       </footer>
-
-      <ResumeModal isOpen={resumeModalOpen} onClose={() => setResumeModalOpen(false)} />
     </div>
   );
 }

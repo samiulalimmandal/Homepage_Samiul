@@ -1,5 +1,5 @@
 import { type FormEvent, useState } from 'react';
-import { AlertCircle, CheckCircle2, Download, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
 
 interface FormState {
@@ -115,14 +115,6 @@ export function ContactSection() {
             </div>
 
             <div className="pt-2 flex flex-wrap items-center gap-4 text-sm">
-              <a
-                href={portfolioData.meta.resumePdfUrl}
-                download={portfolioData.meta.resumeDownloadFilename}
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
-              >
-                <Download className="w-4 h-4" aria-hidden="true" />
-                <span>Download CV</span>
-              </a>
               <a
                 href={portfolioData.profile.linkedinUrl}
                 target="_blank"
