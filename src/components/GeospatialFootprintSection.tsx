@@ -1,245 +1,140 @@
-import { useCallback, useEffect, useState } from 'react';
-import {
-  AdvancedMarker,
-  APIProvider,
-  APILoadingStatus,
-  InfoWindow,
-  Map as GoogleMap,
-  Pin,
-  useAdvancedMarkerRef,
-  useApiLoadingStatus,
-  useMap,
-  useMapsLibrary,
-} from '@vis.gl/react-google-maps';
+import { useEffect, useRef, useState } from 'react';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
 
-interface FootprintQuery {
+interface FootprintLocation {
   id: string;
   label: string;
-  queries: string[];
+  coords: [number, number];
 }
 
-interface ResolvedFootprintLocation {
-  id: string;
-  label: string;
-  position: { lat: number; lng: number };
-}
-
-const FOOTPRINT_LOCATIONS: FootprintQuery[] = [
+const FOOTPRINT_LOCATIONS: FootprintLocation[] = [
   {
     id: 'jalpaiguri-coochbehar',
     label: 'Jalpaiguri-Cooch Behar Region (Lower Teesta River)',
-    queries: [
-      'Teesta River Mekhliganj Cooch Behar West Bengal India',
-      'Teesta River Haldibari West Bengal India',
-      'Teesta River Jalpaiguri West Bengal India',
-    ],
+    coords: [26.3325, 88.8636],
   },
   {
     id: 'sikkim-shako-tso',
     label: 'Sikkim (Shako Tso Lake)',
-    queries: ['Shako Tso Lake Sikkim India', 'Shako Chho Sikkim India', 'North Sikkim India'],
+    coords: [27.9747, 88.6161],
   },
   {
     id: 'uttarakhand',
     label: 'Uttarakhand',
-    queries: ['Uttarakhand India'],
+    coords: [30.0417, 79.0897],
   },
   {
     id: 'sindhudurg-maharashtra',
     label: 'Sindhudurg, Maharashtra',
-    queries: ['Sindhudurg Maharashtra India'],
+    coords: [16.1357, 73.6522],
   },
 ];
 
-function isQuotaError(err: unknown): boolean {
-  const msg = err instanceof Error ? err.message : String(err);
-  return (
-    msg.includes('OVER_QUERY_LIMIT') ||
-    msg.includes('RESOURCE_EXHAUSTED') ||
-    msg.includes('429') ||
-    msg.includes('Quota')
-  );
-}
+type BaseLayerMode = 'map' | 'satellite';
 
-function LocationMarker({
-  location,
-  isSelected,
-  onSelect,
-  onClose,
-}: {
-  location: ResolvedFootprintLocation;
-  isSelected: boolean;
-  onSelect: () => void;
-  onClose: () => void;
-}) {
-  const [markerRef, marker] = useAdvancedMarkerRef();
-
-  return (
-    <>
-      <AdvancedMarker
-        ref={markerRef}
-        position={location.position}
-        title={location.label}
-        onClick={onSelect}
-      >
-        <Pin background="#0f766e" borderColor="#115e59" glyphColor="#ffffff" scale={1.1} />
-      </AdvancedMarker>
-
-      {isSelected && marker && (
-        <InfoWindow anchor={marker} onCloseClick={onClose}>
-          <div className="px-1 py-0.5 text-sm font-semibold text-slate-900">
-            {location.label}
-          </div>
-        </InfoWindow>
-      )}
-    </>
-  );
-}
-
-function FootprintMapContent() {
-  const map = useMap();
-  const placesLib = useMapsLibrary('places');
-  const coreLib = useMapsLibrary('core');
-  const status = useApiLoadingStatus();
-
-  const [locations, setLocations] = useState<ResolvedFootprintLocation[]>([]);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [mapError, setMapError] = useState<string>('');
-
-  useEffect(() => {
-    if (status === APILoadingStatus.AUTH_FAILURE) {
-      window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
-      setMapError('Unable to load Google Maps right now.');
-    } else if (status === APILoadingStatus.FAILED) {
-      setMapError('Unable to load Google Maps right now.');
-    }
-  }, [status]);
-
-  useEffect(() => {
-    if (!placesLib || !coreLib || !map) return;
-
-    let cancelled = false;
-
-    async function resolveFootprintLocations() {
-      const resolved: ResolvedFootprintLocation[] = [];
-
-      for (const item of FOOTPRINT_LOCATIONS) {
-        for (const textQuery of item.queries) {
-          try {
-            const { places } = await placesLib!.Place.searchByText({
-              textQuery,
-              fields: ['displayName', 'location'],
-              maxResultCount: 1,
-              region: 'IN',
-            });
-
-            const match = places?.[0];
-            if (match?.location) {
-              resolved.push({
-                id: item.id,
-                label: item.label,
-                position: {
-                  lat: match.location.lat(),
-                  lng: match.location.lng(),
-                },
-              });
-              break;
-            }
-          } catch (err) {
-            if (isQuotaError(err)) {
-              window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
-              return;
-            }
-          }
-        }
-      }
-
-      if (cancelled || resolved.length === 0) return;
-
-      setLocations(resolved);
-
-      const bounds = new coreLib!.LatLngBounds();
-      for (const loc of resolved) {
-        bounds.extend(loc.position);
-      }
-      map!.fitBounds(bounds, { top: 56, right: 56, bottom: 56, left: 56 });
-    }
-
-    void resolveFootprintLocations();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [placesLib, coreLib, map]);
-
-  const handleMapClick = useCallback(() => {
-    setSelectedId(null);
-  }, []);
-
-  if (mapError) {
-    return (
-      <div className="h-[460px] sm:h-[520px] w-full flex items-center justify-center bg-slate-100 dark:bg-[#111827] text-sm text-slate-600 dark:text-slate-300 px-4 text-center">
-        {mapError}
-      </div>
-    );
-  }
-
-  return (
-    <div className="h-[460px] sm:h-[520px] w-full">
-      <GoogleMap
-        mapId="DEMO_MAP_ID"
-        defaultCenter={{ lat: 23.0, lng: 80.0 }}
-        defaultZoom={4}
-        gestureHandling="cooperative"
-        mapTypeControl={true}
-        streetViewControl={false}
-        fullscreenControl={true}
-        internalUsageAttributionIds={['gmp_mcp_codeassist_v1_aistudio']}
-        onClick={handleMapClick}
-        className="w-full h-full"
-      >
-        {locations.map((loc) => (
-          <LocationMarker
-            key={loc.id}
-            location={loc}
-            isSelected={selectedId === loc.id}
-            onSelect={() => setSelectedId(loc.id)}
-            onClose={() => setSelectedId(null)}
-          />
-        ))}
-      </GoogleMap>
-    </div>
-  );
+function createPinIcon(label: string): L.DivIcon {
+  return L.divIcon({
+    className: 'custom-footprint-pin',
+    html: `<span title="${label.replace(/"/g, '&quot;')}" style="display:flex;align-items:center;justify-content:center;width:28px;height:36px;transform:translate(-50%,-100%);cursor:pointer;">
+      <svg width="28" height="36" viewBox="0 0 28 36" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 2px 4px rgba(15,23,42,0.35));">
+        <path d="M14 1C6.82 1 1 6.82 1 14C1 23.75 14 35 14 35C14 35 27 23.75 27 14C27 6.82 21.18 1 14 1Z" fill="#0F766E" stroke="#FFFFFF" stroke-width="2"/>
+        <circle cx="14" cy="14" r="5" fill="#FFFFFF"/>
+      </svg>
+    </span>`,
+    iconSize: [0, 0],
+    iconAnchor: [0, 0],
+    popupAnchor: [0, -34],
+  });
 }
 
 export function GeospatialFootprintSection() {
-  const buildTimeKey = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined)?.trim() || '';
-  const [apiKey, setApiKey] = useState<string>(buildTimeKey);
-  const [checkedServerConfig, setCheckedServerConfig] = useState<boolean>(Boolean(buildTimeKey));
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const mapRef = useRef<L.Map | null>(null);
+  const osmLayerRef = useRef<L.TileLayer | null>(null);
+  const satelliteGroupRef = useRef<L.LayerGroup | null>(null);
+
+  const [layerMode, setLayerMode] = useState<BaseLayerMode>('map');
 
   useEffect(() => {
-    if (buildTimeKey) return;
-    let active = true;
+    const container = containerRef.current;
+    if (!container || mapRef.current) return;
 
-    fetch('/api/maps-config', { cache: 'no-store' })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: { apiKey?: string } | null) => {
-        if (!active) return;
-        if (data?.apiKey) {
-          setApiKey(data.apiKey.trim());
-        }
-      })
-      .catch(() => {
-        // Ignore when hosted statically without Express server
-      })
-      .finally(() => {
-        if (active) setCheckedServerConfig(true);
-      });
+    const map = L.map(container, {
+      center: [23.5, 81.5],
+      zoom: 5,
+      scrollWheelZoom: false,
+      zoomControl: true,
+    });
+
+    const osmLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',
+    });
+
+    const satelliteImagery = L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+      {
+        maxZoom: 18,
+        attribution: 'Tiles &copy; Esri',
+      }
+    );
+
+    const satelliteLabels = L.tileLayer(
+      'https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
+      {
+        maxZoom: 18,
+        pane: 'overlayPane',
+      }
+    );
+
+    const satelliteGroup = L.layerGroup([satelliteImagery, satelliteLabels]);
+
+    osmLayer.addTo(map);
+
+    const bounds = L.latLngBounds([]);
+    for (const loc of FOOTPRINT_LOCATIONS) {
+      const marker = L.marker(loc.coords, {
+        icon: createPinIcon(loc.label),
+        title: loc.label,
+      }).addTo(map);
+
+      marker.bindPopup(
+        `<div style="font-family:inherit;font-size:13px;font-weight:600;color:#0f172a;padding:2px 4px;">${loc.label}</div>`,
+        { closeButton: true }
+      );
+
+      bounds.extend(loc.coords);
+    }
+
+    map.fitBounds(bounds, { padding: [52, 52] });
+
+    mapRef.current = map;
+    osmLayerRef.current = osmLayer;
+    satelliteGroupRef.current = satelliteGroup;
 
     return () => {
-      active = false;
+      map.remove();
+      mapRef.current = null;
+      osmLayerRef.current = null;
+      satelliteGroupRef.current = null;
     };
-  }, [buildTimeKey]);
+  }, []);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    const osm = osmLayerRef.current;
+    const sat = satelliteGroupRef.current;
+    if (!map || !osm || !sat) return;
+
+    if (layerMode === 'satellite') {
+      if (map.hasLayer(osm)) map.removeLayer(osm);
+      if (!map.hasLayer(sat)) sat.addTo(map);
+    } else {
+      if (map.hasLayer(sat)) map.removeLayer(sat);
+      if (!map.hasLayer(osm)) osm.addTo(map);
+    }
+  }, [layerMode]);
 
   return (
     <section
@@ -251,23 +146,37 @@ export function GeospatialFootprintSection() {
           Geospatial Footprint
         </h2>
 
-        <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827]">
-          {apiKey ? (
-            <APIProvider
-              apiKey={apiKey}
-              language="en"
-              region="IN"
-              libraries={['places', 'marker', 'core']}
+        <div className="relative isolate z-0 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-[#111827]">
+          <div
+            role="group"
+            aria-label="Map layer switcher"
+            className="absolute top-3 right-3 z-[450] inline-flex rounded-lg border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 shadow-sm p-0.5 backdrop-blur-sm"
+          >
+            <button
+              type="button"
+              onClick={() => setLayerMode('map')}
+              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
+                layerMode === 'map'
+                  ? 'bg-teal-700 text-white'
+                  : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
+              }`}
             >
-              <FootprintMapContent />
-            </APIProvider>
-          ) : checkedServerConfig ? (
-            <div className="h-[460px] sm:h-[520px] w-full flex items-center justify-center bg-slate-100 dark:bg-[#111827] text-sm text-slate-600 dark:text-slate-300 px-4 text-center">
-              Google Maps API key not configured.
-            </div>
-          ) : (
-            <div className="h-[460px] sm:h-[520px] w-full bg-slate-100 dark:bg-[#111827]" />
-          )}
+              Map
+            </button>
+            <button
+              type="button"
+              onClick={() => setLayerMode('satellite')}
+              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
+                layerMode === 'satellite'
+                  ? 'bg-teal-700 text-white'
+                  : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
+              }`}
+            >
+              Satellite
+            </button>
+          </div>
+
+          <div ref={containerRef} className="h-[460px] sm:h-[520px] w-full" />
         </div>
       </div>
     </section>

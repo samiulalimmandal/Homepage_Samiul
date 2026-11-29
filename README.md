@@ -1,6 +1,6 @@
 # Samiul Alim Mandal — Academic & Geospatial Science Portfolio
 
-Personal academic portfolio for **Samiul Alim Mandal** (M.Sc. in Geospatial Science, The University of Burdwan), built with React, TypeScript, Tailwind CSS, `@vis.gl/react-google-maps`, and an optional Express backend (`server.ts`).
+Personal academic portfolio for **Samiul Alim Mandal** (M.Sc. in Geospatial Science, The University of Burdwan), built with React, TypeScript, Tailwind CSS, Leaflet (OpenStreetMap & Esri World Imagery), and an optional Express backend (`server.ts`).
 
 ## Key Sections & Features
 
@@ -9,7 +9,7 @@ Personal academic portfolio for **Samiul Alim Mandal** (M.Sc. in Geospatial Scie
 - **Education:** Master of Science (Pursuing, III-Semester), Bachelor of Science (Geography), Higher Secondary, and Secondary education with clickable institution and department links.
 - **Conference Publications:** NGRSM 2026 and GSTEO 2026 abstracts with `Mandal, S.A.` highlighted in citations.
 - **My Recent Work:** View-only showcase and zoom lightbox for NGRSM 2026 (`NGRSM-ABS-36`) and GSTEO 2026 (`GSTEOHW002`) research E-Posters (no download links).
-- **Geospatial Footprint:** Interactive Google Map (`@vis.gl/react-google-maps` + Places API New `Place.searchByText` + `AdvancedMarker`) pinpointing Jalpaiguri–Cooch Behar Region (Lower Teesta River), Sikkim (Shako Tso Lake), Uttarakhand, and Sindhudurg (Maharashtra).
+- **Geospatial Footprint:** Interactive Leaflet map with OpenStreetMap and Esri Satellite view pinpointing Jalpaiguri–Cooch Behar Region (Lower Teesta River), Sikkim (Shako Tso Lake), Uttarakhand, and Sindhudurg (Maharashtra) — no API key or billing required.
 - **Work Experience:** Project Assistant at the Department of Earth Sciences, Indian Institute of Technology Roorkee (NTPC Limited project).
 - **Skills:** Software Skills (`ArcMap Desktop/Pro`, `QGIS`, `ENVI`, `SNAP`, `MS OFFICE`) and Programming Languages (`Python`, `R`, `Google Earth Engine`, `Google Colab`).
 - **References:** Profile cards for Dr. Sandeep Bhatt, Dr. Arnab Sengupta, and Subhadeep Das with photos, contact details, and clickable academic/social icons (Google Scholar, ResearchGate, ORCID, Web of Science, LinkedIn).
@@ -40,13 +40,6 @@ Messages submitted through the contact form stay in-page (showing a **Message se
   - `RESEND_FROM_EMAIL`: Optional verified sender address (defaults to `Portfolio Contact <onboarding@resend.dev>`).
   - `CONTACT_TO_EMAIL`: Recipient address (defaults to `samiulmandal2580@gmail.com`).
   - `CONTACT_WEBHOOK_URL`: Optional public HTTPS webhook URL for JSON notifications.
-
-## Google Maps Setup (Geospatial Footprint)
-
-The Geospatial Footprint map requires a Google Maps Platform API key with **Maps JavaScript API** and **Places API (New)** enabled, exposed as `VITE_GOOGLE_MAPS_API_KEY` (restrict the key to your HTTP referrers and those two APIs):
-
-- **AI Studio / Local:** Set `VITE_GOOGLE_MAPS_API_KEY` in Secrets or `.env`.
-- **GitHub Pages:** Add `VITE_GOOGLE_MAPS_API_KEY` under **Settings → Secrets and variables → Actions → Repository secrets** so `.github/workflows/deploy.yml` injects it at build time.
 
 ## Publishing with GitHub Pages
 
