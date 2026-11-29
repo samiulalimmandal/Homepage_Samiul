@@ -230,8 +230,15 @@ async function startServer() {
       channels: {
         emailConfigured: isUsableResendKey(process.env.RESEND_API_KEY),
         webhookConfigured: Boolean(validateSafeWebhookUrl(normalizeEnvSecret(process.env.CONTACT_WEBHOOK_URL))),
+        mapsConfigured: Boolean(normalizeEnvSecret(process.env.VITE_GOOGLE_MAPS_API_KEY || process.env.GOOGLE_MAPS_API_KEY)),
       },
     });
+  });
+
+  app.get('/api/maps-config', (_req: Request, res: Response) => {
+    const apiKey = normalizeEnvSecret(process.env.VITE_GOOGLE_MAPS_API_KEY || process.env.GOOGLE_MAPS_API_KEY);
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({ apiKey });
   });
 
   app.post('/api/contact', async (req: Request, res: Response) => {
@@ -295,7 +302,11 @@ async function startServer() {
   } else {
     const distDir = path.resolve(__dirname, 'dist');
     app.use(express.static(distDir));
-    app.get('*', (_req: Request, res: Response) => {
+    app.get('*', (req: Request, res: Response) => {
+      if (req.path.startsWith('/assets/')) {
+        res.status(404).end();
+        return;
+      }
       res.sendFile(path.join(distDir, 'index.html'));
     });
   }

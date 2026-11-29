@@ -3,29 +3,32 @@
   "meta": {
     "githubRepoUrl": "https://github.com/samiulalimmandal/Homepage_Samiul",
     "editFilePath": "src/data/portfolio.json",
-    "resumePdfUrl": "./assets/aistudio/Samiul_Resume.pdf",
-    "resumeDownloadFilename": "Samiul_Resume.pdf",
+    "resumePdfUrl": "./assets/aistudio/Samiul_CV_28_11_26_929c68b2.pdf",
+    "resumeDownloadFilename": "Samiul_CV_28_11_26.pdf",
     "highlightedAuthor": "Mandal, S.A."
   },
   "profile": {
     "name": "Samiul Alim Mandal",
     "photoUrl": "./assets/profile.jpg",
-    "role": "M.Sc. Geospatial Science Student (3rd Semester)",
+    "role": "M.Sc. in Geospatial Science (III-Semester)",
     "institution": "The University of Burdwan",
+    "institutionUrl": "https://www.buruniv.ac.in/Demo/index_bucc.php",
     "address": "Golapbag, Bardhaman - 713104, West Bengal, India",
     "phone": "(+91) 7047271389",
     "email": "samiulmandal2580@gmail.com",
     "linkedinUrl": "https://www.linkedin.com/in/samiul-alim-mandal-8b6586348/",
-    "about": "I am currently pursuing an M.Sc. in Geospatial Science at the Department of Geospatial Science, The University of Burdwan. Previously, I completed my B.Sc. (Honours) in Geography under the University of Kalyani. I have presented my research through two poster presentations at GSTEO 2026 and NGRSM 2026. My current research focuses on Landslide Susceptibility Mapping and Flood Susceptibility Mapping, with a keen interest in geospatial technologies, remote sensing, and natural hazard assessment."
+    "facebookUrl": "https://www.facebook.com/its.samiul.96",
+    "homepageUrl": "https://samiulalimmandal.github.io/Homepage_Samiul/",
+    "summary": "I am currently pursuing M.Sc. in Geospatial Science, The University of Burdwan. I also completed my B.Sc. (Honours) in Geography under the University of Kalyani. My current research focuses on Landslide Susceptibility Mapping and Risk, Glacial Lake Outburst Flood (GLOF), Flood Susceptibility Mapping, with a keen interest in geospatial technologies, remote sensing, Artificial Intelligence, Machine Learning and Geo hazard assessment."
   },
   "experience": [
     {
-      "organization": "Indian Institute of Technology Roorkee (IIT Roorkee)",
-      "duration": "3 months",
-      "position": "Postgraduate Student (Student's Assistantship)",
-      "project": "Geological and Seismotectonic Studies within a 300 km Radius of the Devgarh Site, Sindhudurg District, Maharashtra",
+      "position": "Project Assistant",
+      "organization": "Department of Earth Sciences, Indian Institute of Technology Roorkee",
+      "duration": "6 months (May 2026 to October 2026)",
+      "project": "Geological and Seismotectonic Studies within a 300 km Radius of the Devgarh Site, Sindhudurg District, Maharashtra (Sanctioned Order NO.: 2101-99-A02. OC.M-OOOI, Dated: 13.04.2026)",
       "sponsor": "NTPC Limited.",
-      "pi": "Dr. Sandeep Bhatt"
+      "pi": "Dr. Sandeep Bhatt, Dr. Ashutosh Chamoli, Dr. Simanchal Padhy & Dr. Arnab Sengupta"
     }
   ],
   "publications": [
@@ -38,33 +41,98 @@
       "citation": "Mandal, S.A., Sengupta, A. and Bhatt, S.: Assessment of Flood Hazard Zones Using GIS in the Transboundary Jalpaiguri-Cooch Behar Region, West Bengal, India, 3rd International Conference on Geospatial Science and Technology for Earth Observation (GSTEO 2026) organized by Adamas University, Barasat, India, 12-14 Nov. 2026, GSTEOHW002, pp. 129."
     }
   ],
+  "recentWork": [
+    {
+      "id": "NGRSM-ABS-36",
+      "title": "Machine Learning-Based Assessment of Landslide Hazard and Risk in Uttarakhand",
+      "venue": "10th National Geo-Research Scholars Meet (NGRSM) 2026 · Wadia Institute of Himalayan Geology, Dehradun (25–26 Nov. 2026)",
+      "imageUrl": "./assets/aistudio/E-Poster_NGRSM-ABS-36_Samiul_Alim_Mandal_4805d270.jpg"
+    },
+    {
+      "id": "GSTEOHW002",
+      "title": "Assessment of Flood Hazard Zones Using GIS in the Transboundary Jalpaiguri-CoochBehar Region, West Bengal, India",
+      "venue": "3rd International Conference on Geospatial Science and Technology for Earth Observation (GSTEO 2026) · Adamas University, Kolkata (12–14 Nov. 2026)",
+      "imageUrl": "./assets/aistudio/GSTEOHW002_SAMIUL_preview.jpg"
+    }
+  ],
   "education": [
     {
-      "degree": "Master of Science (Pursuing)",
+      "degree": "Master of Science (Pursuing- III-Semester)",
       "subject": "Geospatial Science",
-      "institution": "The University of Burdwan, Purba Bardhaman, West Bengal, India"
+      "department": "Department of Geospatial Science",
+      "departmentUrl": "https://www.buruniv.ac.in/Demo/Template.php?menu=ADEP&submenu=FCS&depcode=GSS",
+      "institution": "The University of Burdwan, Bardhaman, 713104, West Bengal, India",
+      "institutionUrl": "https://www.buruniv.ac.in/Demo/index_bucc.php"
     },
     {
       "degree": "Bachelors of Science (2022-2025)",
       "subject": "Geography",
-      "institution": "Dr. Br. Ambedkar College, Betai, Nadia, West Bengal, India"
+      "department": "Department of Geography",
+      "institution": "Dr. B.R. Ambedkar College under the University of Kalyani, Betai, Nadia, 741163, West Bengal, India",
+      "institutionUrl": "https://dbrac.ac.in/"
     },
     {
       "degree": "Higher Secondary (2022)",
-      "board": "West Bengal Council of Higher Secondary Education, West Bengal, India",
-      "institution": "Thanarpara H.M. High Madrasah, Thanarpara, Nadia, West Bengal, India"
+      "board": "West Bengal Council of Higher Secondary Education",
+      "institution": "Thanarpara Hazi Muslim High Madrasha (HS), Thanarpara, Nadia, 741152, West Bengal, India"
     },
     {
       "degree": "Secondary (2020)",
-      "board": "West Bengal Board of Secondary Education, West Bengal, India",
-      "institution": "Narayanpur High School, Narayanpur, Nadia, West Bengal, India"
+      "board": "West Bengal Board of Secondary Education",
+      "institution": "Narayanpur High School, Narayanpur, Nadia, 741165, West Bengal, India"
     }
   ],
   "softwareSkills": [
-    "ArcGIS Desktop/Pro",
+    "ArcMap Desktop/Pro",
     "QGIS",
     "ENVI",
     "SNAP",
     "MS OFFICE (Word, Power Point, Excel)"
+  ],
+  "programmingLanguages": [
+    "Python",
+    "R",
+    "Google Earth Engine",
+    "Google Colab"
+  ],
+  "references": [
+    {
+      "number": "1",
+      "name": "Dr. Sandeep Bhatt",
+      "photoUrl": "./assets/aistudio/image_15088c40.png",
+      "googleScholarUrl": "https://scholar.google.com/citations?user=rvRwTFgAAAAJ&hl=en",
+      "linkedinUrl": "https://www.linkedin.com/in/sandeep-bhatt-a7495545/",
+      "title": "Assistant Professor",
+      "department": "Department of Earth Science",
+      "institution": "Indian Institute of Technology Roorkee",
+      "email": "probal@gg.iitkgp.ac.in",
+      "phone": "+91-7583947841"
+    },
+    {
+      "number": "2",
+      "name": "Dr. Arnab Sengupta",
+      "photoUrl": "./assets/aistudio/image_9f34eb90.png",
+      "googleScholarUrl": "https://scholar.google.com/citations?user=kzz4yYEAAAAJ&hl=en",
+      "researchGateUrl": "https://www.researchgate.net/profile/Arnab-Sengupta-2",
+      "orcidUrl": "https://orcid.org/0000-0001-8487-0115",
+      "webOfScienceUrl": "https://www.webofscience.com/wos/author/record/AAP-9505-2020",
+      "linkedinUrl": "https://www.linkedin.com/in/dr-arnab-sengupta-6139b58a/",
+      "title": "Assistant Professor (T&C)",
+      "department": "Department of Geospatial Science",
+      "institution": "The University of Burdwan",
+      "email": "arnabsengupta958@gmail.com",
+      "phone": "+91-9749184780"
+    },
+    {
+      "number": "3",
+      "name": "Subhadeep Das",
+      "photoUrl": "./assets/aistudio/image_ab66ee82.png",
+      "linkedinUrl": "https://www.linkedin.com/in/subhadeep-das-037944340/",
+      "title": "MSc. in Geospatial Science",
+      "department": "Department of Geospatial Science",
+      "institution": "The University of Burdwan",
+      "email": "Subhadeep0711@gmail.com",
+      "phone": "+91 7074289667"
+    }
   ]
 }

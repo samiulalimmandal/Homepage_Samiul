@@ -13,17 +13,20 @@ export interface PortfolioProfile {
   photoUrl: string;
   role: string;
   institution: string;
+  institutionUrl?: string;
   address: string;
   phone: string;
   email: string;
   linkedinUrl: string;
-  about: string;
+  facebookUrl?: string;
+  homepageUrl?: string;
+  summary: string;
 }
 
 export interface ExperienceItem {
+  position: string;
   organization: string;
   duration: string;
-  position: string;
   project: string;
   sponsor: string;
   pi: string;
@@ -34,11 +37,37 @@ export interface PublicationItem {
   citation: string;
 }
 
+export interface RecentWorkItem {
+  id: string;
+  title: string;
+  venue: string;
+  imageUrl: string;
+}
+
 export interface EducationItem {
   degree: string;
   subject?: string;
+  department?: string;
+  departmentUrl?: string;
   board?: string;
   institution: string;
+  institutionUrl?: string;
+}
+
+export interface ReferenceItem {
+  number: string;
+  name: string;
+  photoUrl?: string;
+  googleScholarUrl?: string;
+  researchGateUrl?: string;
+  orcidUrl?: string;
+  webOfScienceUrl?: string;
+  linkedinUrl?: string;
+  title: string;
+  department: string;
+  institution: string;
+  email: string;
+  phone: string;
 }
 
 export interface PortfolioData {
@@ -46,8 +75,11 @@ export interface PortfolioData {
   profile: PortfolioProfile;
   experience: ExperienceItem[];
   publications: PublicationItem[];
+  recentWork?: RecentWorkItem[];
   education: EducationItem[];
   softwareSkills: string[];
+  programmingLanguages: string[];
+  references: ReferenceItem[];
 }
 
 function resolveAssetPath(path: string): string {
@@ -69,4 +101,12 @@ export const portfolioData: PortfolioData = {
     ...raw.profile,
     photoUrl: resolveAssetPath(raw.profile.photoUrl),
   },
+  references: raw.references.map((ref) => ({
+    ...ref,
+    photoUrl: ref.photoUrl ? resolveAssetPath(ref.photoUrl) : undefined,
+  })),
+  recentWork: (raw.recentWork || []).map((item) => ({
+    ...item,
+    imageUrl: resolveAssetPath(item.imageUrl),
+  })),
 };

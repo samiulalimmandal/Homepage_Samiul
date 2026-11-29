@@ -40,6 +40,8 @@ jobs:
           fi
 
       - name: Build static bundle
+        env:
+          VITE_GOOGLE_MAPS_API_KEY: ${{ secrets.VITE_GOOGLE_MAPS_API_KEY }}
         run: |
           bun run build
           touch dist/.nojekyll

@@ -26,47 +26,135 @@ export function ContactSection() {
   const [feedback, setFeedback] = useState('');
   const [referenceId, setReferenceId] = useState('');
 
+  function validateForm(): string | null {
+    const name = form.name.trim();
+    const email = form.email.trim();
+    const subject = form.subject.trim();
+    const message = form.message.trim();
+
+    if (name.length < 2 || name.length > 100) {
+      return 'Please enter your name (2–100 characters).';
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 160) {
+      return 'Please enter a valid email address.';
+    }
+    if (subject.length < 3 || subject.length > 150) {
+      return 'Please provide a concise subject (3–150 characters).';
+    }
+    if (message.length < 10 || message.length > 3000) {
+      return 'Message must be between 10 and 3,000 characters.';
+    }
+    return null;
+  }
+
+  async function dispatchViaFormSubmit(): Promise<boolean> {
+    const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(portfolioData.profile.email)}`;
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        organization: form.organization.trim() || 'Not specified',
+        subject: form.subject.trim(),
+        message: form.message.trim(),
+        _replyto: form.email.trim(),
+        _subject: `[Portfolio] ${form.subject.trim()}`,
+        _captcha: 'false',
+        _template: 'table',
+      }),
+    });
+
+    const data = await res.json().catch(() => ({}));
+    const msg = String((data as { message?: string }).message || '').toLowerCase();
+    const okFlag = (data as { success?: boolean | string }).success;
+    return res.ok && (okFlag === true || okFlag === 'true' || msg.includes('activation'));
+  }
+
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setStatus('submitting');
+    setReferenceId('');
     setFeedback('');
 
+    if (form.website.trim().length > 0) {
+      setStatus('success');
+      setFeedback('Message sent!');
+      setForm(INITIAL_FORM);
+      return;
+    }
+
+    const validationError = validateForm();
+    if (validationError) {
+      setStatus('error');
+      setFeedback(validationError);
+      return;
+    }
+
+    setStatus('submitting');
+
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
-      });
+      let deliveredByBackend = false;
+      let backendRef = '';
 
-      const contentType = response.headers.get('content-type') || '';
-      const data = contentType.includes('application/json')
-        ? await response.json().catch(() => ({}))
-        : {};
+      try {
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(form),
+        });
 
-      if (response.status === 404 || response.status === 405 || !contentType.includes('application/json')) {
-        const mailtoSubject = encodeURIComponent(form.subject || 'Portfolio Inquiry');
-        const mailtoBody = encodeURIComponent(
-          `Name: ${form.name}\nEmail: ${form.email}${form.organization ? `\nOrganization: ${form.organization}` : ''}\n\n${form.message}`
-        );
-        window.location.href = `mailto:${portfolioData.profile.email}?subject=${mailtoSubject}&body=${mailtoBody}`;
+        const contentType = response.headers.get('content-type') || '';
+        const data = contentType.includes('application/json')
+          ? await response.json().catch(() => ({}))
+          : {};
+
+        if (response.status === 400 && data.error) {
+          setStatus('error');
+          setFeedback(data.error);
+          return;
+        }
+        if (response.status === 429) {
+          setStatus('error');
+          setFeedback(data.error || 'Too many messages sent recently. Please wait a few minutes before trying again.');
+          return;
+        }
+
+        if (response.ok && data.ok) {
+          backendRef = data.referenceId || '';
+          const channels: string[] = Array.isArray(data.channels) ? data.channels : [];
+          if (channels.includes('email')) {
+            deliveredByBackend = true;
+          }
+        }
+      } catch {
+        // Fallback cleanly to static AJAX email delivery
+      }
+
+      if (deliveredByBackend) {
         setStatus('success');
-        setFeedback(`Opened your email client to send your message to ${portfolioData.profile.email}.`);
+        setReferenceId(backendRef);
+        setFeedback('Message sent! Thank you for reaching out.');
+        setForm(INITIAL_FORM);
         return;
       }
 
-      if (!response.ok || !data.ok) {
+      const forwarded = await dispatchViaFormSubmit();
+      if (!forwarded) {
         setStatus('error');
-        setFeedback(data.error || 'Unable to send message. Please verify your details and try again.');
+        setFeedback('Unable to send message right now. Please try again in a moment.');
         return;
       }
 
       setStatus('success');
-      setReferenceId(data.referenceId || '');
-      setFeedback(data.message || 'Your message has been delivered.');
+      setReferenceId(backendRef);
+      setFeedback('Message sent! Thank you for reaching out.');
       setForm(INITIAL_FORM);
     } catch {
       setStatus('error');
-      setFeedback('Network error while connecting to the notification service. Please try emailing directly.');
+      setFeedback('Network error while sending your message. Please try again.');
     }
   }
 
@@ -114,15 +202,42 @@ export function ContactSection() {
               </div>
             </div>
 
-            <div className="pt-2 flex flex-wrap items-center gap-4 text-sm">
+            <div className="pt-2 flex flex-wrap items-center gap-3">
               <a
                 href={portfolioData.profile.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-teal-700 dark:text-teal-300 hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+                title={`LinkedIn — ${portfolioData.profile.name}`}
+                aria-label={`Open LinkedIn profile for ${portfolioData.profile.name}`}
+                className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
               >
-                LinkedIn
+                <svg viewBox="0 0 24 24" className="w-5 h-5" aria-hidden="true">
+                  <rect width="24" height="24" rx="4" fill="#0A66C2" />
+                  <path
+                    fill="#FFFFFF"
+                    d="M7.12 9.5H4.43v8.69h2.69V9.5zM5.78 5.31a1.56 1.56 0 1 0 0 3.12 1.56 1.56 0 0 0 0-3.12zm13.79 7.64c0-2.66-1.42-3.9-3.31-3.9a2.86 2.86 0 0 0-2.59 1.43V9.5h-2.69c.04.76 0 8.69 0 8.69h2.69v-4.85c0-.26.02-.52.1-.71.21-.52.68-1.06 1.48-1.06 1.04 0 1.46.8 1.46 1.97v4.65h2.86v-5.24z"
+                  />
+                </svg>
               </a>
+
+              {portfolioData.profile.facebookUrl && (
+                <a
+                  href={portfolioData.profile.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={`Facebook — ${portfolioData.profile.name}`}
+                  aria-label={`Open Facebook profile for ${portfolioData.profile.name}`}
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
+                >
+                  <svg viewBox="0 0 24 24" className="w-5 h-5" aria-hidden="true">
+                    <circle cx="12" cy="12" r="11" fill="#1877F2" />
+                    <path
+                      fill="#FFFFFF"
+                      d="M15.12 12.77l.45-2.9h-2.78V8c0-.8.39-1.57 1.64-1.57h1.27V3.96s-1.15-.2-2.25-.2c-2.3 0-3.8 1.39-3.8 3.91v2.2H7.1v2.9h2.55v7.02a10.2 10.2 0 0 0 3.14 0v-7.02h2.33z"
+                    />
+                  </svg>
+                </a>
+              )}
             </div>
           </div>
 

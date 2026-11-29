@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Menu, Moon, Sun, X } from 'lucide-react';
+import { type MouseEvent, useState } from 'react';
+import { Download, Menu, Moon, Sun, X } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
 
 interface HeaderProps {
@@ -8,19 +8,61 @@ interface HeaderProps {
 }
 
 const NAV_ITEMS = [
-  { label: 'Experience', href: '#experience' },
-  { label: 'Publications', href: '#publications' },
   { label: 'Education', href: '#education' },
+  { label: 'Publications', href: '#publications' },
+  { label: 'Recent Work', href: '#recent-work' },
+  { label: 'Experience', href: '#experience' },
   { label: 'Skills', href: '#skills' },
+  { label: 'References', href: '#references' },
   { label: 'Contact', href: '#contact' },
 ];
 
 export function Header({ isDark, onToggleTheme }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [cvDownloading, setCvDownloading] = useState(false);
+
+  async function handleDownloadCv(e: MouseEvent<HTMLAnchorElement>) {
+    e.preventDefault();
+    if (cvDownloading) return;
+    setCvDownloading(true);
+
+    try {
+      const response = await fetch(portfolioData.meta.resumePdfUrl, { cache: 'no-store' });
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      const buffer = await response.arrayBuffer();
+      const header = new Uint8Array(buffer.slice(0, 4));
+      const isPdf = header[0] === 0x25 && header[1] === 0x50 && header[2] === 0x44 && header[3] === 0x46;
+      if (!isPdf) {
+        throw new Error('Invalid PDF payload');
+      }
+
+      const blob = new Blob([buffer], { type: 'application/pdf' });
+      const blobUrl = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = portfolioData.meta.resumeDownloadFilename;
+      link.rel = 'noopener noreferrer';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+    } catch {
+      const fallbackLink = document.createElement('a');
+      fallbackLink.href = portfolioData.meta.resumePdfUrl;
+      fallbackLink.download = portfolioData.meta.resumeDownloadFilename;
+      document.body.appendChild(fallbackLink);
+      fallbackLink.click();
+      document.body.removeChild(fallbackLink);
+    } finally {
+      setCvDownloading(false);
+    }
+  }
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-[#090D16]/90 backdrop-blur-md">
-      <div className="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+      <div className="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
         <a
           href="#top"
           className="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600 rounded"
@@ -28,7 +70,7 @@ export function Header({ isDark, onToggleTheme }: HeaderProps) {
           {portfolioData.profile.name}
         </a>
 
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-4 xl:gap-5 text-sm font-medium text-slate-600 dark:text-slate-300">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
@@ -38,6 +80,17 @@ export function Header({ isDark, onToggleTheme }: HeaderProps) {
               {item.label}
             </a>
           ))}
+
+          <a
+            href={portfolioData.meta.resumePdfUrl}
+            download={portfolioData.meta.resumeDownloadFilename}
+            onClick={handleDownloadCv}
+            aria-label="Download CV"
+            className="inline-flex items-center gap-1.5 text-teal-700 dark:text-teal-300 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600 rounded"
+          >
+            <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>{cvDownloading ? 'Downloading...' : 'Download CV'}</span>
+          </a>
         </nav>
 
         <div className="flex items-center gap-2.5 shrink-0">
@@ -56,7 +109,7 @@ export function Header({ isDark, onToggleTheme }: HeaderProps) {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -64,7 +117,7 @@ export function Header({ isDark, onToggleTheme }: HeaderProps) {
       </div>
 
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1320] px-4 py-4">
+        <div className="lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1320] px-4 py-4">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => (
               <a
@@ -76,6 +129,18 @@ export function Header({ isDark, onToggleTheme }: HeaderProps) {
                 {item.label}
               </a>
             ))}
+            <a
+              href={portfolioData.meta.resumePdfUrl}
+              download={portfolioData.meta.resumeDownloadFilename}
+              onClick={(e) => {
+                setMobileMenuOpen(false);
+                void handleDownloadCv(e);
+              }}
+              className="px-3 py-3 inline-flex items-center gap-2 text-base font-medium text-teal-700 dark:text-teal-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 rounded-lg transition-colors"
+            >
+              <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>{cvDownloading ? 'Downloading...' : 'Download CV'}</span>
+            </a>
           </nav>
         </div>
       )}
