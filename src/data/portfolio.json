@@ -92,8 +92,7 @@
   "programmingLanguages": [
     "Python",
     "R",
-    "Google Earth Engine",
-    "Google Colab"
+    "Google Earth Engine"
   ],
   "references": [
     {
@@ -105,7 +104,7 @@
       "title": "Assistant Professor",
       "department": "Department of Earth Science",
       "institution": "Indian Institute of Technology Roorkee",
-      "email": "probal@gg.iitkgp.ac.in",
+      "email": "sandeep.bhatt@es.iitr.ac.in",
       "phone": "+91-7583947841"
     },
     {

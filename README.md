@@ -11,7 +11,7 @@ Personal academic portfolio for **Samiul Alim Mandal** (M.Sc. in Geospatial Scie
 - **My Recent Work:** View-only showcase and zoom lightbox for NGRSM 2026 (`NGRSM-ABS-36`) and GSTEO 2026 (`GSTEOHW002`) research E-Posters (no download links).
 - **Geospatial Footprint:** Interactive Leaflet map with OpenStreetMap and Esri Satellite view pinpointing Jalpaiguri–Cooch Behar Region (Lower Teesta River), Sikkim (Shako Tso Lake), Uttarakhand, and Sindhudurg (Maharashtra) — no API key or billing required.
 - **Work Experience:** Project Assistant at the Department of Earth Sciences, Indian Institute of Technology Roorkee (NTPC Limited project).
-- **Skills:** Software Skills (`ArcMap Desktop/Pro`, `QGIS`, `ENVI`, `SNAP`, `MS OFFICE`) and Programming Languages (`Python`, `R`, `Google Earth Engine`, `Google Colab`).
+- **Skills:** Software Skills (`ArcMap Desktop/Pro`, `QGIS`, `ENVI`, `SNAP`, `MS OFFICE`) and Programming Languages (`Python`, `R`, `Google Earth Engine`).
 - **References:** Profile cards for Dr. Sandeep Bhatt, Dr. Arnab Sengupta, and Subhadeep Das with photos, contact details, and clickable academic/social icons (Google Scholar, ResearchGate, ORCID, Web of Science, LinkedIn).
 - **Contact:** Direct Email, Phone, Address, clickable LinkedIn & Facebook icon links, and an in-page contact form that sends inquiries directly to `samiulmandal2580@gmail.com` without opening an external email app.
 
