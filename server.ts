@@ -224,6 +224,10 @@ async function startServer() {
   app.set('trust proxy', true);
   app.use(express.json({ limit: '32kb' }));
 
+  app.get('/google25c99f13a3015bb6.html', (_req: Request, res: Response) => {
+    res.sendFile(path.resolve(__dirname, IS_PRODUCTION ? 'dist' : 'public', 'google25c99f13a3015bb6.html'));
+  });
+
   app.get('/api/health', (_req: Request, res: Response) => {
     res.json({
       ok: true,
