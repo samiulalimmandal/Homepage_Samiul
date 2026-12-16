@@ -1,6 +1,7 @@
 import { type FormEvent, useState } from 'react';
 import { AlertCircle, CheckCircle2, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
+import { ScrollReveal } from './ScrollReveal';
 
 interface FormState {
   name: string;
@@ -159,10 +160,10 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" className="py-14 sm:py-20 border-t border-slate-200 dark:border-slate-800">
+    <section id="contact" className="py-14 sm:py-20 border-t border-slate-200 dark:border-slate-800 scroll-mt-16">
       <div className="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          <div className="lg:col-span-5 space-y-6">
+          <ScrollReveal className="lg:col-span-5 space-y-6">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
               Contact
             </h2>
@@ -239,9 +240,9 @@ export function ContactSection() {
                 </a>
               )}
             </div>
-          </div>
+          </ScrollReveal>
 
-          <div className="lg:col-span-7">
+          <ScrollReveal delay={0.08} className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
               className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-6 sm:p-8 space-y-5"
@@ -389,7 +390,7 @@ export function ContactSection() {
                 </button>
               </div>
             </form>
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

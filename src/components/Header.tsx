@@ -1,4 +1,4 @@
-import { type MouseEvent, useState } from 'react';
+import { type MouseEvent, useEffect, useState } from 'react';
 import { Download, Menu, Moon, Sun, X } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
 
@@ -20,6 +20,50 @@ const NAV_ITEMS = [
 export function Header({ isDark, onToggleTheme }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [cvDownloading, setCvDownloading] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeSection, setActiveSection] = useState<string>('');
+
+  useEffect(() => {
+    let rafId = 0;
+
+    function updateOnScroll() {
+      rafId = 0;
+      const scrollY = window.scrollY;
+      setIsScrolled(scrollY > 12);
+
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0);
+
+      const offset = 120;
+      let current = '';
+      for (const item of NAV_ITEMS) {
+        const el = document.querySelector(item.href);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= offset) {
+            current = item.href;
+          }
+        }
+      }
+      setActiveSection(current);
+    }
+
+    function handleScroll() {
+      if (!rafId) {
+        rafId = requestAnimationFrame(updateOnScroll);
+      }
+    }
+
+    updateOnScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
+  }, []);
 
   async function handleDownloadCv(e: MouseEvent<HTMLAnchorElement>) {
     e.preventDefault();
@@ -61,7 +105,13 @@ export function Header({ isDark, onToggleTheme }: HeaderProps) {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-[#090D16]/90 backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-40 border-b backdrop-blur-md transition-shadow duration-300 ${
+        isScrolled
+          ? 'border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#090D16]/95 shadow-sm shadow-slate-900/5 dark:shadow-black/25'
+          : 'border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-[#090D16]/90'
+      }`}
+    >
       <div className="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
         <a
           href="#top"
@@ -71,15 +121,20 @@ export function Header({ isDark, onToggleTheme }: HeaderProps) {
         </a>
 
         <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-4 xl:gap-5 text-sm font-medium text-slate-600 dark:text-slate-300">
-          {NAV_ITEMS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="hover:text-teal-700 dark:hover:text-teal-300 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600 rounded"
-            >
-              {item.label}
-            </a>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeSection === item.href;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                className={`hover:text-teal-700 dark:hover:text-teal-300 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600 rounded ${
+                  isActive ? 'text-teal-700 dark:text-teal-300 underline underline-offset-4' : ''
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
 
           <a
             href={portfolioData.meta.resumePdfUrl}
@@ -124,7 +179,11 @@ export function Header({ isDark, onToggleTheme }: HeaderProps) {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-3 text-base font-medium text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70 rounded-lg transition-colors"
+                className={`px-3 py-3 text-base font-medium rounded-lg transition-colors ${
+                  activeSection === item.href
+                    ? 'text-teal-700 dark:text-teal-300 bg-teal-50/70 dark:bg-teal-950/30'
+                    : 'text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70'
+                }`}
               >
                 {item.label}
               </a>
@@ -144,6 +203,12 @@ export function Header({ isDark, onToggleTheme }: HeaderProps) {
           </nav>
         </div>
       )}
+
+      <div
+        aria-hidden="true"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+        className="h-[2px] w-full origin-left bg-teal-600 dark:bg-teal-400 transition-transform duration-100 ease-out"
+      />
     </header>
   );
 }

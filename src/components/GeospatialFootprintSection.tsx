@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import { ScrollReveal } from './ScrollReveal';
 
 interface FootprintLocation {
   id: string;
@@ -142,42 +143,46 @@ export function GeospatialFootprintSection() {
       className="py-14 sm:py-16 border-t border-slate-200 dark:border-slate-800 scroll-mt-16"
     >
       <div className="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-          Geospatial Footprint
-        </h2>
+        <ScrollReveal>
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Geospatial Footprint
+          </h2>
+        </ScrollReveal>
 
-        <div className="relative isolate z-0 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-[#111827]">
-          <div
-            role="group"
-            aria-label="Map layer switcher"
-            className="absolute top-3 right-3 z-[450] inline-flex rounded-lg border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 shadow-sm p-0.5 backdrop-blur-sm"
-          >
-            <button
-              type="button"
-              onClick={() => setLayerMode('map')}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
-                layerMode === 'map'
-                  ? 'bg-teal-700 text-white'
-                  : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
-              }`}
+        <ScrollReveal delay={0.08}>
+          <div className="relative isolate z-0 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-[#111827]">
+            <div
+              role="group"
+              aria-label="Map layer switcher"
+              className="absolute top-3 right-3 z-[450] inline-flex rounded-lg border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 shadow-sm p-0.5 backdrop-blur-sm"
             >
-              Map
-            </button>
-            <button
-              type="button"
-              onClick={() => setLayerMode('satellite')}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
-                layerMode === 'satellite'
-                  ? 'bg-teal-700 text-white'
-                  : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
-              }`}
-            >
-              Satellite
-            </button>
+              <button
+                type="button"
+                onClick={() => setLayerMode('map')}
+                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
+                  layerMode === 'map'
+                    ? 'bg-teal-700 text-white'
+                    : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
+                }`}
+              >
+                Map
+              </button>
+              <button
+                type="button"
+                onClick={() => setLayerMode('satellite')}
+                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
+                  layerMode === 'satellite'
+                    ? 'bg-teal-700 text-white'
+                    : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
+                }`}
+              >
+                Satellite
+              </button>
+            </div>
+
+            <div ref={containerRef} className="h-[460px] sm:h-[520px] w-full" />
           </div>
-
-          <div ref={containerRef} className="h-[460px] sm:h-[520px] w-full" />
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );
