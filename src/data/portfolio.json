@@ -97,18 +97,6 @@
   "references": [
     {
       "number": "1",
-      "name": "Dr. Sandeep Bhatt",
-      "photoUrl": "./assets/aistudio/image_15088c40.png",
-      "googleScholarUrl": "https://scholar.google.com/citations?user=rvRwTFgAAAAJ&hl=en",
-      "linkedinUrl": "https://www.linkedin.com/in/sandeep-bhatt-a7495545/",
-      "title": "Assistant Professor",
-      "department": "Department of Earth Science",
-      "institution": "Indian Institute of Technology Roorkee",
-      "email": "sandeep.bhatt@es.iitr.ac.in",
-      "phone": "+91-7583947841"
-    },
-    {
-      "number": "2",
       "name": "Dr. Arnab Sengupta",
       "photoUrl": "./assets/aistudio/image_9f34eb90.png",
       "googleScholarUrl": "https://scholar.google.com/citations?user=kzz4yYEAAAAJ&hl=en",
@@ -121,6 +109,18 @@
       "institution": "The University of Burdwan",
       "email": "arnabsengupta958@gmail.com",
       "phone": "+91-9749184780"
+    },
+    {
+      "number": "2",
+      "name": "Dr. Sandeep Bhatt",
+      "photoUrl": "./assets/aistudio/image_15088c40.png",
+      "googleScholarUrl": "https://scholar.google.com/citations?user=rvRwTFgAAAAJ&hl=en",
+      "linkedinUrl": "https://www.linkedin.com/in/sandeep-bhatt-a7495545/",
+      "title": "Assistant Professor",
+      "department": "Department of Earth Science",
+      "institution": "Indian Institute of Technology Roorkee",
+      "email": "sandeep.bhatt@es.iitr.ac.in",
+      "phone": "+91-7583947841"
     },
     {
       "number": "3",

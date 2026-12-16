@@ -296,7 +296,7 @@ export default function App() {
               References
             </h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
               {portfolioData.references.map((ref) => (
                 <PersonProfileCard key={ref.name} person={ref} />
               ))}
